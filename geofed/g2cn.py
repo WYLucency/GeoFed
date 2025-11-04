@@ -214,7 +214,7 @@ class G2CN(torch.nn.Module):
         
         logits = self.layers[-1](x, edge_index)
 
-        return x, F.log_softmax(logits, dim=1)
+        return x, logits
     
     def get_w(self, data):
         x, edge_index = data.x, data.edge_index
