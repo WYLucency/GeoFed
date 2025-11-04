@@ -171,7 +171,6 @@ class FGLTrainer:
             best_output = f"best_round: {self.evaluation_result['best_round']}\t" + \
                 "\t".join([f"best_{metric}: {self.evaluation_result[f'best_{metric}']:.4f}" for metric in self.args.metrics])
         
-            print(current_output)
             print(best_output)
             
         self.logger.add_log(evaluation_result)
