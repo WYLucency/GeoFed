@@ -102,7 +102,7 @@ class GeoFedServer(BaseServer):
         c_global = C.mean(dim=0, keepdim=True)
         d = torch.norm(C - c_global, dim=-1)  # [m]
         w = F.softmax(-d / max(tau_p, 1e-6), dim=0)
-        return {cid: w[i] for i, cid in enumerate(client_ids)}, w.reshape(-1,1) * C
+        return {cid: w[i] for i, cid in enumerate(client_ids)}, C
 
     def _compute_ricci_weights(self, client_ids):
         tau_r = getattr(self.args, "tau_r", 0.5)
@@ -123,7 +123,7 @@ class GeoFedServer(BaseServer):
         h_global = S.mean(dim=0, keepdim=True)
         cos = F.cosine_similarity(S, h_global, dim=-1)  # [m]
         w = F.softmax(cos / max(tau_r, 1e-6), dim=0)
-        return {cid: w[i] for i, cid in enumerate(client_ids)}, w.reshape(-1,1) * S
+        return {cid: w[i] for i, cid in enumerate(client_ids)}, S
 
     def _build_personalization_matrix(self, client_ids, centers, stats):
         tau_p = getattr(self.args, "tau_p", 0.5)
